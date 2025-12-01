@@ -1,12 +1,19 @@
-import { Routes, Route } from "react-router-dom";
-import CompaniesPage from "./pages/CompaniesPage";
-import CompanyDetailsPage from "./pages/CompanyDetailsPage";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import RouteFinder from "./pages/RouteFinder";
+import Stations from "./pages/Stations";
+import Lines from "./pages/Lines";
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<CompaniesPage />} />
-      <Route path="/company/:id" element={<CompanyDetailsPage />} />
-    </Routes>
+    <BrowserRouter>
+      <Navbar />
+
+      <Routes>
+        <Route path="/" element={<RouteFinder />} />
+        <Route path="/stations" element={<Stations />} />
+        <Route path="/lines" element={<Lines />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
